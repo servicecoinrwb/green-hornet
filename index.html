@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE GREEN HORNET — HE HUNTS THE BIGGEST OF ALL GAME</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Special+Elite&family=Bebas+Neue&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hornet: #00A859;
+    --jade-deep: #0d3d2a;
+    --jade-darker: #051a12;
+    --black: #0a0a0a;
+    --gold: #D4AF37;
+    --gold-dim: #8a7223;
+    --cream: #F5F1E8;
+    --crimson: #8B0000;
+    --gray: #777;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Special Elite', cursive;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--jade-darker);
+    border-bottom: 5px solid var(--gold);
+    padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 52px;
+    box-shadow: 0 4px 0 var(--hornet);
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 0 var(--black);
+  }
+  .nav-logo span { color: var(--hornet); }
+  nav ul { list-style: none; display: flex; gap: 0; }
+  nav ul li a {
+    display: block;
+    padding: 0 16px;
+    height: 52px;
+    line-height: 52px;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--cream);
+    text-decoration: none;
+    border-left: 1px solid rgba(212,175,55,0.3);
+    transition: background 0.15s, color 0.15s;
+  }
+  nav ul li a:hover { background: var(--hornet); color: var(--black); }
+  .nav-badge {
+    background: var(--hornet);
+    color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border: 2px solid var(--gold);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, var(--jade-deep) 0%, var(--black) 80%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    padding-top: 52px;
+  }
+
+  /* Headlight beams */
+  .beam {
+    position: absolute;
+    width: 600px; height: 200px;
+    background: radial-gradient(ellipse at left, rgba(0,168,89,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    animation: beamSweep 8s ease-in-out infinite alternate;
+  }
+  .beam.left  { left: -200px; top: 30%; transform: rotate(-8deg); }
+  .beam.right { right: -200px; top: 50%; transform: rotate(188deg); animation-delay: -4s; }
+  @keyframes beamSweep {
+    from { opacity: 0.6; }
+    to   { opacity: 1; }
+  }
+
+  /* Smoke */
+  .smoke {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 300px 100px at 20% 80%, rgba(0,168,89,0.06), transparent),
+      radial-gradient(ellipse 400px 150px at 70% 60%, rgba(212,175,55,0.04), transparent),
+      radial-gradient(ellipse 250px 80px at 50% 90%, rgba(0,168,89,0.05), transparent);
+    pointer-events: none;
+    animation: smokeDrift 12s ease-in-out infinite alternate;
+  }
+  @keyframes smokeDrift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(40px); }
+  }
+
+  /* Hornet silhouette */
+  .hero-hornet {
+    position: absolute;
+    top: 100px; right: 5%;
+    width: min(280px, 30vw);
+    opacity: 0.08;
+    animation: float 8s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+
+  .hero-inner {
+    position: relative; z-index: 5;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .hero-eyebrow {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 8px;
+    color: var(--hornet);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(70px, 13vw, 160px);
+    line-height: 0.88;
+    color: var(--gold);
+    text-shadow:
+      0 0 30px rgba(0,168,89,0.4),
+      6px 6px 0 var(--jade-deep),
+      8px 8px 0 var(--black);
+    letter-spacing: 4px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-title .green { color: var(--hornet); }
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 4vw, 44px);
+    color: var(--cream);
+    letter-spacing: 12px;
+    margin-top: 8px;
+    animation: fadeUp 0.8s 0.4s ease both;
+    text-shadow: 2px 2px 0 var(--black);
+  }
+  .hero-divider {
+    width: 220px; height: 4px;
+    background: linear-gradient(90deg, transparent, var(--hornet), var(--gold), var(--hornet), transparent);
+    margin: 24px auto;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .hero-quote {
+    font-size: 15px;
+    color: rgba(245,241,232,0.7);
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-style: italic;
+    animation: fadeUp 0.8s 0.8s ease both;
+  }
+  .hero-since {
+    margin-top: 28px;
+    display: inline-block;
+    background: var(--jade-darker);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 6px;
+    padding: 8px 28px;
+    border: 3px solid var(--gold);
+    box-shadow: 5px 5px 0 var(--hornet);
+    animation: fadeUp 0.8s 1s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--hornet);
+    border-top: 4px solid var(--black);
+    border-bottom: 4px solid var(--black);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 10px 0;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 35s linear infinite;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--black);
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTIONS GENERAL ── */
+  section { padding: 80px 0; }
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--hornet);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(42px, 7vw, 84px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--jade-darker); color: var(--cream); }
+  #about .section-title { color: var(--gold); text-shadow: 4px 4px 0 var(--jade-deep); }
+
+  .panels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 4px solid var(--gold);
+    margin-top: 40px;
+    box-shadow: 8px 8px 0 var(--hornet);
+  }
+  .panel {
+    border: 2px solid rgba(212,175,55,0.3);
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+    background: var(--jade-darker);
+    transition: transform 0.2s;
+  }
+  .panel:hover { transform: scale(1.01); z-index: 2; border-color: var(--hornet); }
+  .panel.wide { grid-column: span 2; }
+  .panel.tall { grid-row: span 2; }
+  .panel.gold-bg { background: var(--gold); color: var(--black); }
+  .panel.green-bg { background: var(--hornet); color: var(--black); }
+  .panel.black-bg { background: var(--black); }
+
+  .panel-num {
+    position: absolute; top: 8px; right: 12px;
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 12px; letter-spacing: 2px;
+    opacity: 0.4;
+    color: var(--gold);
+  }
+  .panel.gold-bg .panel-num, .panel.green-bg .panel-num { color: var(--black); opacity: 0.5; }
+
+  .panel-caption {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 3px 8px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .panel.gold-bg .panel-caption { background: var(--black); color: var(--gold); }
+  .panel.green-bg .panel-caption { background: var(--black); color: var(--hornet); }
+
+  .panel h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--gold);
+  }
+  .panel.gold-bg h3, .panel.green-bg h3 { color: var(--black); }
+  .panel p { font-size: 14px; line-height: 1.65; opacity: 0.9; }
+
+  .stat-big {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--hornet);
+    text-shadow: 4px 4px 0 var(--black);
+  }
+  .panel.gold-bg .stat-big { color: var(--jade-deep); text-shadow: 3px 3px 0 var(--cream); }
+
+  .panel-icon { font-size: 48px; display: block; margin-bottom: 8px; line-height: 1; }
+
+  /* ── BLACK BEAUTY ── */
+  #beauty {
+    background: var(--black);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    border-top: 4px solid var(--hornet);
+    border-bottom: 4px solid var(--hornet);
+  }
+  #beauty::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 80%, rgba(0,168,89,0.15) 0%, transparent 60%);
+  }
+  #beauty .container { position: relative; z-index: 2; }
+  #beauty .section-title { color: var(--cream); text-shadow: 4px 4px 0 var(--hornet); }
+
+  .beauty-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+    align-items: center;
+  }
+  .beauty-art {
+    display: flex; flex-direction: column; align-items: center;
+    filter: drop-shadow(0 20px 40px rgba(0,168,89,0.3));
+  }
+  .beauty-label {
+    margin-top: 16px;
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 6px;
+    color: var(--gold);
+  }
+  .spec-list { list-style: none; }
+  .spec-list li {
+    border-bottom: 2px dashed rgba(212,175,55,0.3);
+    padding: 12px 0;
+    display: flex; gap: 14px;
+    align-items: flex-start;
+  }
+  .spec-list li:last-child { border-bottom: none; }
+  .spec-icon { font-size: 22px; flex-shrink: 0; line-height: 1; }
+  .spec-list h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--hornet);
+    margin-bottom: 2px;
+  }
+  .spec-list p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(245,241,232,0.75);
+  }
+
+  /* ── ROGUES ── */
+  #rogues { background: var(--jade-darker); position: relative; overflow: hidden; }
+  #rogues::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(0,168,89,0.05) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  #rogues .container { position: relative; z-index: 2; }
+  #rogues .section-title { color: var(--hornet); text-shadow: 4px 4px 0 var(--black); }
+
+  .rogues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0;
+    border: 4px solid var(--gold);
+    margin-top: 40px;
+    box-shadow: 8px 8px 0 var(--hornet);
+  }
+  .rogue-card {
+    border: 2px solid rgba(212,175,55,0.3);
+    padding: 24px 18px;
+    position: relative;
+    transition: all 0.3s;
+    overflow: hidden;
+    background: var(--jade-darker);
+  }
+  .rogue-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--hornet);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s ease;
+    z-index: 0;
+  }
+  .rogue-card:hover::before { transform: scaleY(1); }
+  .rogue-card * { position: relative; z-index: 1; }
+  .rogue-mug { font-size: 48px; display: block; margin-bottom: 10px; line-height: 1; transition: transform 0.3s; }
+  .rogue-card:hover .rogue-mug { transform: scale(1.15) rotate(-5deg); }
+  .rogue-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-shadow: 2px 2px 0 var(--black);
+  }
+  .rogue-card:hover .rogue-name { color: var(--black); text-shadow: 2px 2px 0 var(--gold); }
+  .rogue-alias {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+  .rogue-card:hover .rogue-alias { color: var(--black); }
+  .rogue-rap {
+    font-size: 11px;
+    line-height: 1.5;
+    color: rgba(245,241,232,0.6);
+  }
+  .rogue-card:hover .rogue-rap { color: var(--black); }
+  .rogue-threat { margin-top: 10px; display: flex; gap: 3px; }
+  .threat-pip {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(212,175,55,0.4);
+  }
+  .threat-pip.on {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 6px var(--gold);
+  }
+  .rogue-card:hover .threat-pip.on { background: var(--black); border-color: var(--black); box-shadow: none; }
+
+  /* ── KATO ── */
+  #kato { background: var(--crimson); color: var(--cream); position: relative; overflow: hidden; }
+  #kato::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(0,0,0,0.25) 1px, transparent 1px);
+    background-size: 10px 10px;
+    pointer-events: none;
+  }
+  #kato .section-title { color: var(--gold); text-shadow: 4px 4px 0 var(--black); }
+  #kato .section-label { color: rgba(245,241,232,0.7); }
+
+  .kato-card {
+    border: 4px solid var(--gold);
+    padding: 36px 32px;
+    background: var(--black);
+    margin-top: 40px;
+    position: relative;
+    box-shadow: 10px 10px 0 var(--jade-darker);
+  }
+  .kato-card h3 {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--hornet);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .kato-role {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .kato-card p { font-size: 14px; line-height: 1.7; margin-bottom: 14px; opacity: 0.9; }
+  .kato-card p:last-child { margin-bottom: 0; }
+  .kato-quote {
+    border-left: 4px solid var(--hornet);
+    padding-left: 16px;
+    margin: 20px 0;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--cream);
+  }
+  .kato-quote cite {
+    display: block;
+    font-style: normal;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-top: 8px;
+  }
+
+  /* ── RADIO ── */
+  #radio {
+    background: var(--jade-darker);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    border-top: 5px solid var(--gold);
+    border-bottom: 5px solid var(--gold);
+  }
+  #radio::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(0,168,89,0.05) 1px, transparent 1px);
+    background-size: 14px 14px;
+    pointer-events: none;
+  }
+  #radio .container { position: relative; z-index: 2; }
+  #radio .section-title { color: var(--gold); text-shadow: 4px 4px 0 var(--hornet); }
+
+  .radio-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 40px;
+    align-items: center;
+  }
+  .radio-art { display: flex; flex-direction: column; align-items: center; }
+  #radioPlayer { cursor: pointer; position: relative; }
+  #radioPlayer svg { filter: drop-shadow(10px 10px 0 var(--hornet)); }
+  #radioStatus {
+    margin-top: 16px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  .on-air-card {
+    background: var(--black);
+    border: 4px solid var(--gold);
+    box-shadow: 6px 6px 0 var(--hornet);
+    padding: 20px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .on-air-tag {
+    position: absolute;
+    top: -12px; left: 16px;
+    background: var(--crimson);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    padding: 4px 12px;
+    border: 2px solid var(--gold);
+  }
+  .on-air-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 24px;
+    color: var(--hornet);
+    letter-spacing: 2px;
+    margin-top: 8px;
+  }
+  #episodeTitle {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    color: var(--cream);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    min-height: 18px;
+  }
+  #episodeDate {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .on-air-quote {
+    font-family: 'Special Elite', cursive;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(245,241,232,0.85);
+  }
+  .ep-picker-wrap {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(212,175,55,0.3);
+  }
+  .ep-picker-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .ep-picker-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gray);
+  }
+  #episodeCounter {
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    color: var(--gold);
+  }
+  #episodePicker {
+    width: 100%;
+    background: var(--jade-darker);
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    font-family: 'Special Elite', cursive;
+    font-size: 12px;
+    padding: 6px 8px;
+    cursor: pointer;
+  }
+  .radio-facts { list-style: none; }
+  .radio-facts li {
+    border-bottom: 2px dashed rgba(212,175,55,0.25);
+    padding: 12px 0;
+    display: flex; gap: 12px;
+    align-items: flex-start;
+  }
+  .radio-facts li:last-child { border-bottom: none; }
+  .radio-facts h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 2px;
+  }
+  .radio-facts p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(245,241,232,0.75);
+  }
+
+  /* ── TIMELINE ── */
+  #timeline { background: var(--black); position: relative; overflow: hidden; }
+  #timeline .section-title { color: var(--cream); text-shadow: 4px 4px 0 var(--hornet); }
+  .timeline-track { position: relative; margin-top: 60px; }
+  .timeline-track::before {
+    content: '';
+    position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 4px;
+    background: repeating-linear-gradient(180deg, var(--gold) 0, var(--gold) 16px, transparent 16px, transparent 26px);
+    transform: translateX(-50%);
+  }
+  .t-entry {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .t-entry.visible { opacity: 1; transform: none; }
+  .t-entry:nth-child(odd)  .t-content { grid-column: 1; text-align: right; padding-right: 36px; }
+  .t-entry:nth-child(odd)  .t-dot     { grid-column: 2; }
+  .t-entry:nth-child(odd)  .t-empty   { grid-column: 3; }
+  .t-entry:nth-child(even) .t-content { grid-column: 3; padding-left: 36px; }
+  .t-entry:nth-child(even) .t-dot     { grid-column: 2; }
+  .t-entry:nth-child(even) .t-empty   { grid-column: 1; }
+  .t-dot { display: flex; align-items: flex-start; justify-content: center; padding-top: 4px; }
+  .t-dot-inner {
+    width: 20px; height: 20px;
+    background: var(--hornet);
+    border: 4px solid var(--black);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+  .t-year {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 34px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .t-desc {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .t-detail { font-size: 12px; color: var(--gray); line-height: 1.55; }
+
+  /* ── LEGACY ── */
+  #legacy { background: var(--jade-darker); color: var(--cream); }
+  #legacy .section-title { color: var(--gold); text-shadow: 4px 4px 0 var(--hornet); }
+  .legacy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 4px solid var(--gold);
+    margin-top: 40px;
+    box-shadow: 8px 8px 0 var(--hornet);
+  }
+  .legacy-item {
+    border: 2px solid rgba(212,175,55,0.3);
+    padding: 26px 22px;
+    background: var(--jade-darker);
+    transition: background 0.2s, color 0.2s;
+  }
+  .legacy-item:hover { background: var(--hornet); color: var(--black); }
+  .legacy-item:hover .legacy-year { color: var(--black); }
+  .legacy-item:hover h4 { color: var(--black); }
+  .legacy-icon { font-size: 34px; margin-bottom: 12px; }
+  .legacy-year {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 24px;
+    color: var(--gold);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+  .legacy-item h4 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--hornet);
+    margin-bottom: 8px;
+  }
+  .legacy-item p { font-size: 12px; line-height: 1.6; opacity: 0.85; }
+
+  /* ── QUOTE STRIP ── */
+  .quote-strip {
+    background: var(--black);
+    border-top: 5px solid var(--hornet);
+    border-bottom: 5px solid var(--hornet);
+    padding: 60px 24px;
+    text-align: center;
+  }
+  .quote-strip blockquote {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(24px, 4.5vw, 50px);
+    color: var(--gold);
+    letter-spacing: 3px;
+    line-height: 1.2;
+    max-width: 900px;
+    margin: 0 auto 20px;
+    text-shadow: 4px 4px 0 var(--hornet);
+  }
+  .quote-strip cite {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--gray);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 5px solid var(--gold);
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: 46px;
+    color: var(--gold);
+    letter-spacing: 6px;
+    text-shadow: 4px 4px 0 var(--hornet);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .footer-logo span { color: var(--hornet); }
+  .footer-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px; letter-spacing: 4px;
+    color: var(--gray);
+    margin-bottom: 24px;
+  }
+  .footer-links { display: flex; justify-content: center; gap: 0; margin-bottom: 32px; flex-wrap: wrap; }
+  .footer-links a {
+    padding: 8px 18px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px; letter-spacing: 2px;
+    color: var(--gold);
+    text-decoration: none;
+    border: 2px solid rgba(212,175,55,0.3);
+    margin-left: -2px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .footer-links a:hover { background: var(--hornet); color: var(--black); border-color: var(--hornet); }
+  .footer-copy { font-size: 11px; color: var(--gray); letter-spacing: 1px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .panels-grid { grid-template-columns: 1fr; }
+    .panel.wide { grid-column: span 1; }
+    .rogues-grid { grid-template-columns: repeat(2, 1fr); }
+    .beauty-layout, .radio-layout { grid-template-columns: 1fr; }
+    .legacy-grid { grid-template-columns: 1fr 1fr; }
+    .timeline-track::before { left: 20px; }
+    .t-entry { grid-template-columns: 40px 1fr; }
+    .t-entry:nth-child(odd)  .t-content,
+    .t-entry:nth-child(even) .t-content { grid-column: 2; text-align: left; padding-left: 20px; padding-right: 0; }
+    .t-entry:nth-child(odd)  .t-dot,
+    .t-entry:nth-child(even) .t-dot     { grid-column: 1; grid-row: 1; }
+    .t-entry:nth-child(odd)  .t-empty,
+    .t-entry:nth-child(even) .t-empty   { display: none; }
+  }
+  @media (max-width: 480px) {
+    .legacy-grid { grid-template-columns: 1fr; }
+    .rogues-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">THE <span>GREEN</span> HORNET</div>
+  <ul>
+    <li><a href="#about">ORIGIN</a></li>
+    <li><a href="#beauty">BLACK BEAUTY</a></li>
+    <li><a href="#rogues">ROGUES</a></li>
+    <li><a href="#kato">KATO</a></li>
+    <li><a href="#radio">RADIO</a></li>
+    <li><a href="#timeline">HISTORY</a></li>
+    <li><a href="#legacy">LEGACY</a></li>
+  </ul>
+  <div class="nav-badge">EST. 1936</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="smoke"></div>
+  <div class="beam left"></div>
+  <div class="beam right"></div>
+
+  <!-- Hornet emblem silhouette -->
+  <svg class="hero-hornet" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+    <ellipse cx="100" cy="100" rx="50" ry="70"/>
+    <ellipse cx="100" cy="80" rx="20" ry="22"/>
+    <ellipse cx="60" cy="90" rx="35" ry="14" transform="rotate(-25 60 90)"/>
+    <ellipse cx="140" cy="90" rx="35" ry="14" transform="rotate(25 140 90)"/>
+    <line x1="90" y1="50" x2="80" y2="20" stroke="currentColor" stroke-width="2"/>
+    <line x1="110" y1="50" x2="120" y2="20" stroke="currentColor" stroke-width="2"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">He Hunts the Biggest of All Game</div>
+    <div class="hero-title">THE <span class="green">GREEN</span><br>HORNET</div>
+    <div class="hero-sub">PUBLIC ENEMY</div>
+    <div class="hero-divider"></div>
+    <p class="hero-quote">"He hunts the biggest of all game — public enemies who try to destroy our America!" The masked vigilante the police can't catch, and the criminals can't escape.</p>
+    <div class="hero-since">SINCE JANUARY 31, 1936</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    ◆ HORNET STING STRIKES AGAIN — RACKETEER BOSS FOUND TIED ON CITY HALL STEPS &nbsp;◆ POLICE BAFFLED BY GREEN-MASKED VIGILANTE &nbsp;◆ DAILY SENTINEL PUBLISHER BRITT REID ATTENDS CHARITY GALA &nbsp;◆ BLACK BEAUTY SPOTTED NEAR WAREHOUSE DISTRICT &nbsp;◆ MUTUAL BROADCASTING'S TOP CRIME SHOW MARKS 80+ YEARS &nbsp;◆ FLIGHT OF THE BUMBLEBEE BURNS THE AIRWAVES &nbsp;◆ BRUCE LEE BRINGS KATO TO THE TV SCREEN &nbsp;◆ HORNET STING STRIKES AGAIN — RACKETEER BOSS FOUND TIED ON CITY HALL STEPS &nbsp;◆ POLICE BAFFLED BY GREEN-MASKED VIGILANTE &nbsp;◆ DAILY SENTINEL PUBLISHER BRITT REID ATTENDS CHARITY GALA &nbsp;◆ BLACK BEAUTY SPOTTED NEAR WAREHOUSE DISTRICT &nbsp;◆ MUTUAL BROADCASTING'S TOP CRIME SHOW MARKS 80+ YEARS &nbsp;◆ FLIGHT OF THE BUMBLEBEE BURNS THE AIRWAVES &nbsp;◆ BRUCE LEE BRINGS KATO TO THE TV SCREEN &nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">Chapter 01</div>
+    <div class="section-title">THE DOUBLE LIFE OF<br>BRITT REID</div>
+
+    <div class="panels-grid">
+
+      <div class="panel gold-bg">
+        <span class="panel-num">01</span>
+        <div class="panel-caption">CREATORS</div>
+        <span class="panel-icon">📻</span>
+        <h3>Trendle & Striker</h3>
+        <p>George W. Trendle and writer Fran Striker created The Green Hornet in 1936 at Detroit's WXYZ radio — the same team behind The Lone Ranger. The Hornet was conceived as a modern-day spiritual successor to the Ranger, set in the gangster era.</p>
+      </div>
+
+      <div class="panel wide black-bg">
+        <span class="panel-num">02</span>
+        <div class="panel-caption">THE SECRET</div>
+        <h3>Britt Reid · Publisher by Day</h3>
+        <p style="margin-bottom:12px">Wealthy young Britt Reid runs The Daily Sentinel, a crusading newspaper inherited from his father. By night, he and his valet Kato don masks and prowl the city in the Black Beauty — fighting the rackets the police can't touch, posing as criminals themselves so they can move among the underworld undetected.</p>
+        <p style="font-size:12px;color:var(--gold);letter-spacing:2px;font-family:'Oswald',sans-serif">◆ KNOWN ONLY TO: HIS SECRETARY LENORE CASE · D.A. FRANK SCANLON · KATO ◆</p>
+      </div>
+
+      <div class="panel tall">
+        <span class="panel-num">03</span>
+        <div class="panel-caption">PROFILE</div>
+        <h3>The Hornet</h3>
+        <p style="margin-bottom:16px">A vigilante feared by criminals and hunted by police alike. The world believes him to be the most dangerous racketeer of all — only a handful of confidants know he's actually on the side of the law.</p>
+        <div style="border-top:2px solid rgba(212,175,55,0.2);padding-top:16px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div>
+              <div style="font-family:'Cinzel',serif;font-weight:900;font-size:22px;color:var(--hornet)">DEBUT</div>
+              <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--gray)">JAN 31, 1936</div>
+            </div>
+            <div>
+              <div style="font-family:'Cinzel',serif;font-weight:900;font-size:22px;color:var(--hornet)">EPISODES</div>
+              <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--gray)">1,000+ RADIO</div>
+            </div>
+            <div>
+              <div style="font-family:'Cinzel',serif;font-weight:900;font-size:22px;color:var(--hornet)">WEAPONS</div>
+              <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--gray)">GAS GUN · STING</div>
+            </div>
+            <div>
+              <div style="font-family:'Cinzel',serif;font-weight:900;font-size:22px;color:var(--hornet)">ALIAS</div>
+              <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;color:var(--gray)">BRITT REID</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <span class="panel-num">04</span>
+        <div class="panel-caption">THE THEME</div>
+        <h3>Flight of the Bumblebee</h3>
+        <p>Rimsky-Korsakov's frantic orchestral piece — performed on flutter-tongue trumpet — became one of the most recognizable theme songs in radio history. The buzzing notes signaled the Hornet was on the prowl.</p>
+      </div>
+
+      <div class="panel green-bg">
+        <span class="panel-num">05</span>
+        <div class="panel-caption">FAMILY TREE</div>
+        <div class="stat-big">LONE</div>
+        <h3 style="font-size:18px;margin-top:6px">Ranger's Grand-Nephew</h3>
+        <p>Britt Reid is the grand-nephew of John Reid — the Lone Ranger. Same creators, same fictional universe. Two generations of masked justice.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLACK BEAUTY -->
+<section id="beauty">
+  <div class="container">
+    <div class="section-label">Chapter 02</div>
+    <div class="section-title">THE BLACK<br>BEAUTY</div>
+
+    <div class="beauty-layout">
+      <div class="beauty-art">
+        <!-- Black Beauty SVG: 1930s sedan, side profile, dramatic -->
+        <svg width="460" height="220" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a1a1a"/>
+              <stop offset="50%" stop-color="#0a0a0a"/>
+              <stop offset="100%" stop-color="#000"/>
+            </linearGradient>
+            <radialGradient id="headlightGrad" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0%" stop-color="#00ff7f" stop-opacity="1"/>
+              <stop offset="40%" stop-color="#00A859" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#00A859" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="beauty-glow">
+              <feGaussianBlur stdDeviation="4"/>
+              <feMerge>
+                <feMergeNode/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Headlight beams (left side = front of car) -->
+          <ellipse cx="20" cy="135" rx="40" ry="14" fill="url(#headlightGrad)" opacity="0.7"/>
+          <ellipse cx="20" cy="155" rx="40" ry="14" fill="url(#headlightGrad)" opacity="0.5"/>
+
+          <!-- Shadow under car -->
+          <ellipse cx="230" cy="195" rx="200" ry="10" fill="#000" opacity="0.6"/>
+
+          <!-- Main body -->
+          <path d="M 50 150
+                   L 80 110
+                   Q 100 95 130 92
+                   L 220 88
+                   Q 260 88 280 105
+                   L 330 110
+                   Q 380 115 410 130
+                   L 420 155
+                   Q 420 175 405 178
+                   L 60 178
+                   Q 45 175 45 160 Z"
+                fill="url(#bodyGrad)" stroke="#222" stroke-width="1.5"/>
+
+          <!-- Roof line -->
+          <path d="M 110 92 Q 120 75 140 73 L 240 73 Q 270 73 285 95"
+                fill="#0a0a0a" stroke="#1a1a1a" stroke-width="1"/>
+
+          <!-- Windows -->
+          <path d="M 130 80 L 145 95 L 200 95 L 200 80 Z" fill="#0d3d2a" opacity="0.7"/>
+          <path d="M 205 80 L 205 95 L 265 95 L 250 80 Z" fill="#0d3d2a" opacity="0.7"/>
+
+          <!-- Window frame divider -->
+          <line x1="202" y1="78" x2="202" y2="100" stroke="#000" stroke-width="2"/>
+
+          <!-- Door line -->
+          <line x1="195" y1="100" x2="195" y2="170" stroke="#1a1a1a" stroke-width="1"/>
+          <circle cx="190" cy="135" r="1.5" fill="#444"/>
+
+          <!-- Running board / chrome trim -->
+          <rect x="60" y="160" width="350" height="4" fill="#2a2a2a"/>
+          <rect x="60" y="156" width="350" height="2" fill="#3a3a3a"/>
+
+          <!-- Front fender / hood -->
+          <path d="M 50 150 Q 60 130 80 125 L 90 145 Z" fill="#0a0a0a" stroke="#222" stroke-width="1"/>
+
+          <!-- Headlights (front bumper) -->
+          <circle cx="55" cy="135" r="8" fill="#00A859" stroke="#D4AF37" stroke-width="2" filter="url(#beauty-glow)"/>
+          <circle cx="55" cy="155" r="8" fill="#00A859" stroke="#D4AF37" stroke-width="2" filter="url(#beauty-glow)"/>
+          <circle cx="55" cy="135" r="3" fill="#90ffce"/>
+          <circle cx="55" cy="155" r="3" fill="#90ffce"/>
+
+          <!-- Grille -->
+          <path d="M 48 142 L 55 142 L 55 148 L 48 148 Z" fill="#1a1a1a"/>
+          <line x1="50" y1="143" x2="55" y2="143" stroke="#D4AF37" stroke-width="0.5"/>
+          <line x1="50" y1="145" x2="55" y2="145" stroke="#D4AF37" stroke-width="0.5"/>
+          <line x1="50" y1="147" x2="55" y2="147" stroke="#D4AF37" stroke-width="0.5"/>
+
+          <!-- Wheel wells -->
+          <circle cx="115" cy="178" r="28" fill="#000"/>
+          <circle cx="345" cy="178" r="28" fill="#000"/>
+
+          <!-- Tires -->
+          <circle cx="115" cy="178" r="24" fill="#1a1a1a" stroke="#0a0a0a" stroke-width="2"/>
+          <circle cx="345" cy="178" r="24" fill="#1a1a1a" stroke="#0a0a0a" stroke-width="2"/>
+
+          <!-- Hubcaps -->
+          <circle cx="115" cy="178" r="10" fill="#2a2a2a" stroke="#D4AF37" stroke-width="1.5"/>
+          <circle cx="345" cy="178" r="10" fill="#2a2a2a" stroke="#D4AF37" stroke-width="1.5"/>
+          <circle cx="115" cy="178" r="3" fill="#D4AF37"/>
+          <circle cx="345" cy="178" r="3" fill="#D4AF37"/>
+
+          <!-- Door handle -->
+          <rect x="240" y="135" width="14" height="3" rx="1" fill="#D4AF37"/>
+
+          <!-- Hornet emblem on door -->
+          <circle cx="265" cy="140" r="10" fill="#0a0a0a" stroke="#00A859" stroke-width="1.5"/>
+          <text x="265" y="144" font-family="Cinzel" font-weight="900" font-size="10" fill="#00A859" text-anchor="middle">H</text>
+
+          <!-- Rear fender curve -->
+          <path d="M 405 145 Q 420 145 420 160 L 405 165 Z" fill="#0a0a0a"/>
+
+          <!-- Reflection highlight on roof -->
+          <path d="M 145 76 Q 200 73 255 76" stroke="#3a3a3a" stroke-width="1" fill="none" opacity="0.6"/>
+
+          <!-- Exhaust smoke (rear) -->
+          <ellipse cx="430" cy="170" rx="20" ry="8" fill="#444" opacity="0.3"/>
+          <ellipse cx="445" cy="165" rx="15" ry="6" fill="#444" opacity="0.2"/>
+        </svg>
+        <div class="beauty-label">◆ THE BLACK BEAUTY ◆</div>
+      </div>
+
+      <ul class="spec-list">
+        <li>
+          <span class="spec-icon">🏎️</span>
+          <div>
+            <h4>Custom Chrysler Imperial</h4>
+            <p>A heavily modified late-model sedan, built by Kato himself in the garage beneath Britt Reid's penthouse. Supercharged engine, armored body panels, advanced electronics.</p>
+          </div>
+        </li>
+        <li>
+          <span class="spec-icon">💨</span>
+          <div>
+            <h4>Gas Guns in the Headlights</h4>
+            <p>Pop-up emitters built into the front grille deploy clouds of knockout gas — non-lethal, signature Hornet weapon for incapacitating criminals.</p>
+          </div>
+        </li>
+        <li>
+          <span class="spec-icon">📡</span>
+          <div>
+            <h4>Police Scanner & Wire Recorder</h4>
+            <p>Onboard radio monitors police bands. A built-in wire recorder captures conversations — Hornet's evidence trail handed anonymously to D.A. Frank Scanlon.</p>
+          </div>
+        </li>
+        <li>
+          <span class="spec-icon">🟢</span>
+          <div>
+            <h4>Green Beam Headlamps</h4>
+            <p>Distinctive emerald-tinted headlights — the visual signature of the Hornet's approach. Criminals saw the green glow and knew their racket was over.</p>
+          </div>
+        </li>
+        <li>
+          <span class="spec-icon">🥷</span>
+          <div>
+            <h4>Driven by Kato</h4>
+            <p>Kato — chauffeur, valet, partner — handles the wheel. His martial arts mastery and mechanical genius make him equally as dangerous as the Hornet himself.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ROGUES -->
+<section id="rogues">
+  <div class="container">
+    <div class="section-label">Chapter 03</div>
+    <div class="section-title">PUBLIC<br>ENEMIES</div>
+
+    <div class="rogues-grid">
+
+      <div class="rogue-card">
+        <span class="rogue-mug">🎩</span>
+        <div class="rogue-name">BOSS CROGAN</div>
+        <div class="rogue-alias">ALIAS: THE BIG BOSS</div>
+        <p class="rogue-rap">A recurring crime kingpin running protection rackets across the city. Slick, well-connected to corrupt politicians, and convinced no masked man could ever bring him down.</p>
+        <div class="rogue-threat">
+          <div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div>
+        </div>
+      </div>
+
+      <div class="rogue-card">
+        <span class="rogue-mug">🃏</span>
+        <div class="rogue-name">DUTCH SCHMIDT</div>
+        <div class="rogue-alias">ALIAS: THE GAMBLER</div>
+        <p class="rogue-rap">Runs the city's biggest illegal gambling operation. Untouchable through bribery — until the Hornet starts dismantling his operation from the inside.</p>
+        <div class="rogue-threat">
+          <div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip"></div>
+        </div>
+      </div>
+
+      <div class="rogue-card">
+        <span class="rogue-mug">💰</span>
+        <div class="rogue-name">THE FIXER</div>
+        <div class="rogue-alias">ALIAS: UNKNOWN</div>
+        <p class="rogue-rap">A shadow figure who arranges hits, bribes judges, and launders money for the city's crime families. No one knows his face — until the Hornet does.</p>
+        <div class="rogue-threat">
+          <div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip"></div>
+        </div>
+      </div>
+
+      <div class="rogue-card">
+        <span class="rogue-mug">🔫</span>
+        <div class="rogue-name">SLUG MALONEY</div>
+        <div class="rogue-alias">ALIAS: TRIGGER MAN</div>
+        <p class="rogue-rap">Hired killer used by the syndicates. Brutal, fast, and dumb enough to think he could outdraw the Hornet. He could not.</p>
+        <div class="rogue-threat">
+          <div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip"></div><div class="threat-pip"></div>
+        </div>
+      </div>
+
+      <div class="rogue-card">
+        <span class="rogue-mug">🏛️</span>
+        <div class="rogue-name">COMMISSIONER HIGGINS</div>
+        <div class="rogue-alias">ALIAS: CROOKED COP</div>
+        <p class="rogue-rap">Corrupt city official secretly on the syndicate payroll. Uses his position to shield the rackets from prosecution. Exposed in one of the Hornet's most satisfying takedowns.</p>
+        <div class="rogue-threat">
+          <div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip"></div>
+        </div>
+      </div>
+
+      <div class="rogue-card">
+        <span class="rogue-mug">🐝</span>
+        <div class="rogue-name">SCORPION</div>
+        <div class="rogue-alias">ALIAS: BLACK WIDOW SYNDICATE</div>
+        <p class="rogue-rap">Introduced in the 1966 TV series — a yellow-and-purple-clad criminal mastermind who positioned himself as the Hornet's true equal. The closest thing to an arch-nemesis.</p>
+        <div class="rogue-threat">
+          <div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div><div class="threat-pip on"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="margin-top:24px;font-size:12px;color:var(--gray);letter-spacing:2px;font-family:'Oswald',sans-serif">◆ THREAT LEVEL RATED 1–5 ◆ ALL WANTED BY LAW · ALL HUNTED BY HORNET ◆</p>
+  </div>
+</section>
+
+<!-- KATO -->
+<section id="kato">
+  <div class="container">
+    <div class="section-label">Chapter 04</div>
+    <div class="section-title">KATO ·<br>THE MAN BESIDE HIM</div>
+
+    <div class="kato-card">
+      <h3>Kato</h3>
+      <div class="kato-role">VALET · CHAUFFEUR · PARTNER · MARTIAL ARTIST</div>
+      <p>Britt Reid's loyal valet by day, masked partner by night. Kato handles the Black Beauty, builds and maintains the gadgets, and fights alongside the Hornet with martial arts skills that left American audiences stunned — particularly in the 1966-67 TV series, where Bruce Lee made the character world-famous.</p>
+
+      <div class="kato-quote">
+        "Let's roll, Kato."
+        <cite>— BRITT REID, MOST EVERY EPISODE</cite>
+      </div>
+
+      <p>Kato's nationality shifted across the show's history — originally Japanese, then changed to Filipino after Pearl Harbor in 1941, then Korean-American in the 1966 TV adaptation. The character represented something quietly groundbreaking: a heroic, competent Asian character in American mass media decades before such roles were common.</p>
+
+      <p>When Bruce Lee was cast as Kato in the ABC series, he brought authentic Jeet Kune Do choreography to American television for the first time. His scenes were so impressive that in Hong Kong markets, the show was rebranded "The Kato Show" — Bruce Lee was the star. The show ran only one season in the U.S. but launched Lee's path to becoming a global icon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RADIO -->
+<section id="radio">
+  <div class="container">
+    <div class="section-label">Chapter 05</div>
+    <div class="section-title">ON THE<br>AIRWAVES</div>
+
+    <div class="radio-layout">
+
+      <div class="radio-art">
+        <div id="radioPlayer">
+          <svg width="320" height="340" viewBox="0 0 320 340" xmlns="http://www.w3.org/2000/svg">
+            <!-- Dark green wood cabinet -->
+            <path d="M30 60 Q30 30 60 30 L260 30 Q290 30 290 60 L290 310 Q290 320 280 320 L40 320 Q30 320 30 310 Z" fill="#0d3d2a" stroke="#051a12" stroke-width="4"/>
+            <path d="M40 80 L280 80 M40 110 L280 110 M40 300 L280 300" stroke="#051a12" stroke-width="1" opacity="0.7"/>
+            <path d="M60 50 Q160 35 260 50" stroke="#D4AF37" stroke-width="2" fill="none" opacity="0.6"/>
+
+            <!-- Speaker grille -->
+            <rect x="60" y="90" width="200" height="110" rx="8" fill="#051a12" stroke="#D4AF37" stroke-width="3"/>
+            <g id="speakerLines" stroke="#D4AF37" stroke-width="2" opacity="0.7">
+              <line x1="70" y1="105" x2="250" y2="105"/>
+              <line x1="70" y1="120" x2="250" y2="120"/>
+              <line x1="70" y1="135" x2="250" y2="135"/>
+              <line x1="70" y1="150" x2="250" y2="150"/>
+              <line x1="70" y1="165" x2="250" y2="165"/>
+              <line x1="70" y1="180" x2="250" y2="180"/>
+            </g>
+
+            <!-- Hornet emblem medallion (instead of DT) -->
+            <circle cx="160" cy="145" r="22" fill="#0d3d2a" stroke="#D4AF37" stroke-width="2"/>
+            <text x="160" y="151" font-family="Cinzel, serif" font-weight="900" font-size="16" fill="#00A859" text-anchor="middle">GH</text>
+
+            <!-- Tuning dial -->
+            <rect x="70" y="215" width="180" height="40" rx="4" fill="#000" stroke="#D4AF37" stroke-width="2"/>
+            <text x="85" y="232" font-family="Courier New" font-size="9" fill="#00A859">540</text>
+            <text x="120" y="232" font-family="Courier New" font-size="9" fill="#00A859">800</text>
+            <text x="155" y="232" font-family="Courier New" font-size="9" fill="#00A859">1000</text>
+            <text x="195" y="232" font-family="Courier New" font-size="9" fill="#00A859">1200</text>
+            <text x="230" y="232" font-family="Courier New" font-size="9" fill="#00A859">1600</text>
+
+            <line id="tuneNeedle" x1="80" y1="238" x2="80" y2="252" stroke="#00A859" stroke-width="2"/>
+
+            <!-- PLAY knob -->
+            <g id="playKnob">
+              <circle cx="90" cy="285" r="18" fill="#051a12" stroke="#D4AF37" stroke-width="3"/>
+              <circle cx="90" cy="285" r="3" fill="#D4AF37"/>
+              <line x1="90" y1="270" x2="90" y2="278" stroke="#D4AF37" stroke-width="2"/>
+              <text x="90" y="315" font-family="Oswald" font-size="8" fill="#D4AF37" text-anchor="middle" letter-spacing="1">PLAY</text>
+            </g>
+
+            <!-- NEXT knob -->
+            <g id="tuneKnob" style="cursor:pointer">
+              <circle cx="160" cy="285" r="18" fill="#051a12" stroke="#D4AF37" stroke-width="3"/>
+              <circle cx="160" cy="285" r="3" fill="#D4AF37"/>
+              <line x1="160" y1="280" x2="167" y2="273" stroke="#D4AF37" stroke-width="2"/>
+              <text x="160" y="315" font-family="Oswald" font-size="8" fill="#D4AF37" text-anchor="middle" letter-spacing="1">NEXT</text>
+            </g>
+
+            <!-- PREV knob -->
+            <g id="bandKnob" style="cursor:pointer">
+              <circle cx="230" cy="285" r="18" fill="#051a12" stroke="#D4AF37" stroke-width="3"/>
+              <circle cx="230" cy="285" r="3" fill="#D4AF37"/>
+              <line x1="230" y1="280" x2="223" y2="273" stroke="#D4AF37" stroke-width="2"/>
+              <text x="230" y="315" font-family="Oswald" font-size="8" fill="#D4AF37" text-anchor="middle" letter-spacing="1">PREV</text>
+            </g>
+
+            <!-- Glow when playing -->
+            <circle id="onAirGlow" cx="160" cy="145" r="22" fill="none" stroke="#00A859" stroke-width="3" opacity="0"/>
+          </svg>
+          <audio id="dtAudio" preload="none"></audio>
+        </div>
+        <div id="radioStatus">◆ TUNE IN TO THE HORNET ◆</div>
+      </div>
+
+      <div>
+        <div class="on-air-card">
+          <div class="on-air-tag">● ON AIR</div>
+          <div class="on-air-title">THE GREEN HORNET</div>
+          <div id="episodeTitle">EP 01 · TUNE IN</div>
+          <div id="episodeDate">MUTUAL BROADCASTING SYSTEM</div>
+          <div class="on-air-quote">
+            "He hunts the biggest of all game — public enemies who try to destroy our America!"
+          </div>
+          <div class="ep-picker-wrap">
+            <div class="ep-picker-row">
+              <span class="ep-picker-label">EPISODE SELECT</span>
+              <span id="episodeCounter">00 / 00</span>
+            </div>
+            <select id="episodePicker"></select>
+          </div>
+        </div>
+
+        <ul class="radio-facts">
+          <li>
+            <span style="font-size:22px;flex-shrink:0">📻</span>
+            <div>
+              <h4>Premiered Jan 31, 1936</h4>
+              <p>The Green Hornet debuted on WXYZ Detroit, then aired nationally on Mutual, NBC Blue, and ABC across 16 years and over 1,000 episodes.</p>
+            </div>
+          </li>
+          <li>
+            <span style="font-size:22px;flex-shrink:0">🎺</span>
+            <div>
+              <h4>Flight of the Bumblebee</h4>
+              <p>Rimsky-Korsakov's frantic orchestral piece — played on trumpet — became one of the most iconic theme songs in radio history.</p>
+            </div>
+          </li>
+          <li>
+            <span style="font-size:22px;flex-shrink:0">🎙️</span>
+            <div>
+              <h4>Al Hodge & Bob Hall</h4>
+              <p>Al Hodge voiced Britt Reid for most of the radio run (1936–1943), succeeded by Bob Hall and later Jack McCarthy. Kato was played by Tokutaro Hayashi (as "Raymond Toyo") and later by Rollon Parker.</p>
+            </div>
+          </li>
+          <li>
+            <span style="font-size:22px;flex-shrink:0">⚖️</span>
+            <div>
+              <h4>WWII Adjustment</h4>
+              <p>After Pearl Harbor, Kato's nationality was quietly changed from Japanese to Filipino in mid-broadcast — making him an ally of America against the Axis.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-strip">
+  <blockquote>"HE HUNTS THE BIGGEST OF ALL GAME"</blockquote>
+  <cite>— THE OPENING WORDS OF EVERY GREEN HORNET BROADCAST</cite>
+</div>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-label" style="color:var(--gold);opacity:0.7">Chapter 06</div>
+    <div class="section-title">EIGHT DECADES<br>OF THE HORNET</div>
+
+    <div class="timeline-track" id="timelineTrack">
+
+      <div class="t-entry">
+        <div class="t-content">
+          <div class="t-year">1936</div>
+          <div class="t-desc">The Hornet Debuts</div>
+          <div class="t-detail">The Green Hornet premieres on WXYZ Detroit on January 31. George Trendle and Fran Striker — the team behind The Lone Ranger — give America its second great masked vigilante.</div>
+        </div>
+        <div class="t-dot"><div class="t-dot-inner"></div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-content">
+          <div class="t-year">1939</div>
+          <div class="t-desc">First Universal Film Serial</div>
+          <div class="t-detail">Universal Pictures releases a 13-chapter Green Hornet film serial starring Gordon Jones. The Black Beauty hits the big screen.</div>
+        </div>
+        <div class="t-dot"><div class="t-dot-inner"></div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-content">
+          <div class="t-year">1941</div>
+          <div class="t-desc">Kato Changes Nationality</div>
+          <div class="t-detail">Following Pearl Harbor, Kato is quietly re-established as Filipino rather than Japanese — making him an ally of America. The change happens mid-broadcast.</div>
+        </div>
+        <div class="t-dot"><div class="t-dot-inner"></div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-content">
+          <div class="t-year">1952</div>
+          <div class="t-desc">Radio Run Ends</div>
+          <div class="t-detail">After 16 years and over 1,000 episodes, the Green Hornet radio series concludes. The character moves on to television and film adaptations.</div>
+        </div>
+        <div class="t-dot"><div class="t-dot-inner"></div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-content">
+          <div class="t-year">1966</div>
+          <div class="t-desc">Van Williams & Bruce Lee</div>
+          <div class="t-detail">ABC airs The Green Hornet TV series with Van Williams as Britt Reid and Bruce Lee as Kato. Lee's electrifying martial arts sequences make him an overnight sensation.</div>
+        </div>
+        <div class="t-dot"><div class="t-dot-inner"></div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-content">
+          <div class="t-year">1967</div>
+          <div class="t-desc">Crossover with Batman</div>
+          <div class="t-detail">The Green Hornet crosses over into ABC's Batman series for a two-part episode. Bruce Lee's Kato fights Burt Ward's Robin to a draw — at Lee's own insistence.</div>
+        </div>
+        <div class="t-dot"><div class="t-dot-inner"></div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-content">
+          <div class="t-year">2011</div>
+          <div class="t-desc">Seth Rogen Feature Film</div>
+          <div class="t-detail">A big-budget Green Hornet film hits theaters starring Seth Rogen as Britt Reid and Jay Chou as Kato. Directed by Michel Gondry. Mixed reception, but introduces the Hornet to a new generation.</div>
+        </div>
+        <div class="t-dot"><div class="t-dot-inner"></div></div>
+        <div class="t-empty"></div>
+      </div>
+
+      <div class="t-entry">
+        <div class="t-content">
+          <div class="t-year">TODAY</div>
+          <div class="t-desc">Comics & Cult Status</div>
+          <div class="t-detail">The Green Hornet continues in modern comic book adaptations by Dynamite Entertainment, Now Comics, and others. The character endures as a foundational masked vigilante — and Bruce Lee's Kato remains one of the most celebrated portrayals in TV history.</div>
+        </div>
+        <div class="t-dot"><div class="t-dot-inner"></div></div>
+        <div class="t-empty"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LEGACY -->
+<section id="legacy">
+  <div class="container">
+    <div class="section-label">Chapter 07</div>
+    <div class="section-title">THE LEGACY</div>
+
+    <div class="legacy-grid">
+
+      <div class="legacy-item">
+        <div class="legacy-icon">🎬</div>
+        <div class="legacy-year">1939–40</div>
+        <h4>Universal Film Serials</h4>
+        <p>Two 13-chapter film serials brought the Hornet to movie theaters, with stunts, gas-gun chases, and Black Beauty action sequences that thrilled wartime audiences.</p>
+      </div>
+
+      <div class="legacy-item">
+        <div class="legacy-icon">📺</div>
+        <div class="legacy-year">1966</div>
+        <h4>The ABC TV Series</h4>
+        <p>26 episodes starring Van Williams and Bruce Lee. Though it lasted only one season in the U.S., it became a cultural touchstone — especially internationally, where Lee was the star.</p>
+      </div>
+
+      <div class="legacy-item">
+        <div class="legacy-icon">🥋</div>
+        <div class="legacy-year">1966</div>
+        <h4>Bruce Lee Breakthrough</h4>
+        <p>Lee's Kato gave American TV its first authentic martial arts hero. The role launched his Hollywood career and the global kung-fu cinema explosion of the 1970s.</p>
+      </div>
+
+      <div class="legacy-item">
+        <div class="legacy-icon">🦇</div>
+        <div class="legacy-year">1967</div>
+        <h4>Batman Crossover</h4>
+        <p>The Green Hornet and Kato cross over to Batman's universe in a legendary two-parter. Bruce Lee refused to lose his fight with Robin — they negotiated a draw.</p>
+      </div>
+
+      <div class="legacy-item">
+        <div class="legacy-icon">📚</div>
+        <div class="legacy-year">ONGOING</div>
+        <h4>Comic Book Revivals</h4>
+        <p>Now Comics, Dynamite Entertainment, and others have published Green Hornet comics for decades. Kevin Smith wrote a notable run revitalizing the character for modern readers.</p>
+      </div>
+
+      <div class="legacy-item">
+        <div class="legacy-icon">🎭</div>
+        <div class="legacy-year">2011</div>
+        <h4>Hollywood Feature</h4>
+        <p>The Seth Rogen / Jay Chou film grossed over $227 million worldwide, proving the Hornet's brand still resonates 75 years after the original radio debut.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <span class="footer-logo">THE <span>GREEN</span> HORNET</span>
+    <div class="footer-sub">PUBLIC ENEMY · JANUARY 31, 1936 — PRESENT</div>
+    <div class="footer-links">
+      <a href="#about">ORIGIN</a>
+      <a href="#beauty">BLACK BEAUTY</a>
+      <a href="#rogues">ROGUES</a>
+      <a href="#kato">KATO</a>
+      <a href="#radio">RADIO</a>
+      <a href="#timeline">HISTORY</a>
+      <a href="#legacy">LEGACY</a>
+    </div>
+    <div class="footer-copy">
+      A tribute to George W. Trendle, Fran Striker, and the immortal masked vigilante they created.<br>
+      The Green Hornet is a trademark of Green Hornet, Inc. This is a fan tribute page.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── TIMELINE OBSERVER ──
+  const timelineEntries = document.querySelectorAll('.t-entry');
+  const timelineObs = new IntersectionObserver((els) => {
+    els.forEach((el, i) => {
+      if (el.isIntersecting) {
+        setTimeout(() => el.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.15 });
+  timelineEntries.forEach(e => timelineObs.observe(e));
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ── RADIO PLAYER ──
+  // Add your Green Hornet MP3 files to an `audio/` folder next to this HTML.
+  // Then list them here in playback order. Examples below — replace with your real files.
+  const episodes = [
+    { file: "380101_The_Devils_Playground.mp3",       title: "THE DEVIL'S PLAYGROUND",       date: "JAN 1, 1938" },
+    { file: "390525_The_Ghost_Who_Talked_Too_Much.mp3", title: "THE GHOST WHO TALKED TOO MUCH", date: "MAY 25, 1939" },
+    { file: "390530_Words_And_Music.mp3",             title: "WORDS AND MUSIC",              date: "MAY 30, 1939" },
+    { file: "390608_Trouble_Hits_The_Trolleys.mp3",   title: "TROUBLE HITS THE TROLLEYS",    date: "JUN 8, 1939" },
+    { file: "390613_Not_One_Cent_For_Tribute.mp3",    title: "NOT ONE CENT FOR TRIBUTE",     date: "JUN 13, 1939" },
+    { file: "390615_Justice_Wears_A_Blindfold.mp3",   title: "JUSTICE WEARS A BLINDFOLD",    date: "JUN 15, 1939" },
+    { file: "390704_Put_It_On_Ice.mp3",               title: "PUT IT ON ICE",                date: "JUL 4, 1939" },
+    { file: "390706_Disaster_Rides_The_Rails.mp3",    title: "DISASTER RIDES THE RAILS",     date: "JUL 6, 1939" },
+    { file: "391031_The_Parking_Lot_Racket.mp3",      title: "THE PARKING LOT RACKET",       date: "OCT 31, 1939" }
+  ];
+
+  const radioPlayer = document.getElementById('radioPlayer');
+  const dtAudio = document.getElementById('dtAudio');
+  const tuneNeedle = document.getElementById('tuneNeedle');
+  const onAirGlow = document.getElementById('onAirGlow');
+  const radioStatus = document.getElementById('radioStatus');
+  const speakerLines = document.getElementById('speakerLines');
+  const episodeTitle = document.getElementById('episodeTitle');
+  const episodeDate = document.getElementById('episodeDate');
+  const episodeCounter = document.getElementById('episodeCounter');
+  const episodePicker = document.getElementById('episodePicker');
+  const tuneKnob = document.getElementById('tuneKnob');
+  const bandKnob = document.getElementById('bandKnob');
+
+  let currentEp = 0;
+  let isPlaying = false;
+  let radioPulse = null;
+  let speakerWiggle = null;
+
+  if (episodes.length === 0) {
+    radioStatus.textContent = '◆ AWAITING BROADCAST ◆';
+    episodeTitle.textContent = 'NO EPISODES LOADED';
+    episodeDate.textContent = 'ADD MP3s TO /audio/ FOLDER';
+  } else {
+    episodes.forEach((ep, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `EP ${String(i + 1).padStart(2, '0')} · ${ep.title}`;
+      episodePicker.appendChild(opt);
+    });
+    loadEpisode(0);
+  }
+
+  function loadEpisode(index, autoplay = false) {
+    if (episodes.length === 0) return;
+    currentEp = (index + episodes.length) % episodes.length;
+    const ep = episodes[currentEp];
+    dtAudio.src = `audio/${ep.file}`;
+    episodeTitle.textContent = `EP ${String(currentEp + 1).padStart(2, '0')} · ${ep.title}`;
+    episodeDate.textContent = `${ep.date} · MUTUAL BROADCASTING`;
+    episodeCounter.textContent = `${String(currentEp + 1).padStart(2, '0')} / ${String(episodes.length).padStart(2, '0')}`;
+    episodePicker.value = currentEp;
+    tuneNeedle.setAttribute('x1', 80);
+    tuneNeedle.setAttribute('x2', 80);
+    if (autoplay) {
+      dtAudio.play().catch(err => console.error('Autoplay blocked:', err));
+    }
+  }
+
+  radioPlayer.addEventListener('click', (e) => {
+    if (e.target.closest('#tuneKnob') || e.target.closest('#bandKnob')) return;
+    if (episodes.length === 0) return;
+    if (isPlaying) {
+      dtAudio.pause();
+    } else {
+      dtAudio.play().catch(err => {
+        radioStatus.textContent = '◆ BROADCAST UNAVAILABLE ◆';
+        console.error('Audio failed:', err);
+      });
+    }
+  });
+
+  tuneKnob.addEventListener('click', (e) => {
+    e.stopPropagation();
+    loadEpisode(currentEp + 1, isPlaying);
+  });
+
+  bandKnob.addEventListener('click', (e) => {
+    e.stopPropagation();
+    loadEpisode(currentEp - 1, isPlaying);
+  });
+
+  episodePicker.addEventListener('change', (e) => {
+    loadEpisode(parseInt(e.target.value, 10), isPlaying);
+  });
+
+  dtAudio.addEventListener('play', () => {
+    isPlaying = true;
+    radioStatus.textContent = '◆ NOW BROADCASTING ◆';
+    radioStatus.style.opacity = '1';
+    onAirGlow.style.transition = 'opacity 1s';
+    let pulse = 0;
+    radioPulse = setInterval(() => {
+      pulse = (pulse + 1) % 2;
+      onAirGlow.setAttribute('opacity', pulse ? '0.9' : '0.2');
+    }, 600);
+    speakerWiggle = setInterval(() => {
+      speakerLines.setAttribute('opacity', 0.4 + Math.random() * 0.5);
+    }, 120);
+  });
+
+  dtAudio.addEventListener('pause', () => {
+    isPlaying = false;
+    radioStatus.textContent = '◆ TUNE IN TO THE HORNET ◆';
+    if (radioPulse) clearInterval(radioPulse);
+    if (speakerWiggle) clearInterval(speakerWiggle);
+    onAirGlow.setAttribute('opacity', '0');
+    speakerLines.setAttribute('opacity', '0.7');
+  });
+
+  dtAudio.addEventListener('timeupdate', () => {
+    if (dtAudio.duration) {
+      const progress = dtAudio.currentTime / dtAudio.duration;
+      const x = 80 + progress * 160;
+      tuneNeedle.setAttribute('x1', x);
+      tuneNeedle.setAttribute('x2', x);
+    }
+  });
+
+  dtAudio.addEventListener('ended', () => {
+    loadEpisode(currentEp + 1, true);
+  });
+</script>
+
+</body>
+</html>
